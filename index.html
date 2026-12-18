@@ -573,7 +573,7 @@ a{color:#431b20}a:hover{color:#d63221}
 <div class="gv-rv" style="flex: 1 1 320px">
 <span style="font-size: 13px; font-weight: 700; color: #d63221; letter-spacing: 0.08em; text-transform: uppercase">Dúvidas</span>
 <h2 style="margin: 14px 0 0; font-size: clamp(30px, 3.8vw, 50px); line-height: 1.1; letter-spacing: -0.045em; font-weight: 700">Antes de você perguntar</h2>
-<p style="margin: 18px 0 0; font-size: 16px; line-height: 1.6; color: #5b4f55">Não achou o que procurava? <a href="#vendas" data-cfg="salesUrl" class="gv-link">Fale com um especialista →</a></p>
+<p data-cfg-bloco style="margin: 18px 0 0; font-size: 16px; line-height: 1.6; color: #5b4f55">Não achou o que procurava? <a href="#vendas" data-cfg="salesUrl" class="gv-link">Fale com um especialista →</a></p>
 </div>
 <div data-dyn class="gv-rv" style="flex: 2 1 560px; display: flex; flex-direction: column; gap: 10px">
 <sc-for list="{{faq}}" as="q" hint-placeholder-count="6">
@@ -635,8 +635,9 @@ a{color:#431b20}a:hover{color:#d63221}
   // ===== Configuração do site =====
   var CONFIG = {
     loginUrl: 'https://crm.gerevendascrm.com.br/', // CRM: a raiz abre o login
-    whatsappUrl: 'https://wa.me/5547992230135',     // TODO: ex.: https://wa.me/55DDDNUMERO?text=Quero%20conhecer%20o%20Gere%20Vendas
-    salesUrl: 'https://wa.me/5547992230135',        // TODO: falar com vendas (pode ser o mesmo WhatsApp)
+    // Contato por WhatsApp. Vazios: os botões e links de contato não aparecem.
+    whatsappUrl: '',
+    salesUrl: '',
     // Vídeo curto com a tela real do CRM (lead chega pelo WhatsApp, entra no funil e vira venda;
     // SDRA qualificando e transferindo). Vazio: "Ver o CRM em ação" leva à prévia animada da primeira tela.
     demoVideoUrl: '',
@@ -999,6 +1000,8 @@ class Component extends window.DCLogic {
       if (url) {
         links[i].setAttribute('href', url);
         if (/^https?:/.test(url)) { links[i].setAttribute('target', '_blank'); links[i].setAttribute('rel', 'noopener'); }
+      } else {
+        (links[i].closest('[data-cfg-bloco]') || links[i]).style.display = 'none';
       }
     }
   }

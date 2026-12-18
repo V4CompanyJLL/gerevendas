@@ -236,7 +236,7 @@
       if (v4) {
         var hrefV4 = urls.v4 || '#';
         h += '<a class="gvp-cta" href="' + esc(hrefV4) + '"' + (/^https?:/.test(hrefV4) ? ' target="_blank" rel="noopener"' : '') + '>Ativar condição V4 ' + SETA + '</a>';
-      } else {
+      } else if (urls.whatsapp) {
         h += '<a class="gvp-cta" data-falar-plano href="' + esc(linkWhatsApp(urls.whatsapp, mensagem(s))) + '" target="_blank" rel="noopener">Falar sobre este plano ' + SETA + '</a>';
       }
 
